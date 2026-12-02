@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import React from 'react';
 
-const prefix = process.env.NEXT_PUBLIC_BASE_PATH || '';
+import { prefix } from '@/app/prefix';
 
 const skills = [
     { name: 'GCP', image: '/skills/gcp.svg' },

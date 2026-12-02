@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://uuchen.dev"),
   title: "Ryan Chen | Software Engineer & MSCS Student at USC",
   description:
     "Portfolio of Ryan Chen, a computer science graduate student at USC specializing in AI, machine learning, and full-stack development. Explore my projects, skills, and experience.",
@@ -30,18 +31,22 @@ export const metadata: Metadata = {
     "OpenAI",
     "Reinforcement Learning",
   ],
-  authors: [{ name: "Ryan Chen", url: "https://ryanyychen.github.io/portfolio" }],
+  authors: [{ name: "Yu You Chen", url: "https://uuchen.dev/" }],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Ryan Chen | Software Engineer & MSCS Student",
     description:
       "Explore the portfolio of Ryan Chen: AI/ML enthusiast, full-stack developer, and USC MSCS student. Featuring cutting-edge projects in reinforcement learning, legaltech, and more.",
-    url: "https://ryanyychen.github.io/portfolio",
+    url: "/",
     siteName: "Ryan Chen Portfolio",
+    locale: "en_US",
     images: [
       {
-        url: "https://ryanyychen.github.io/portfolio/og-Home.png",
-        width: 1200,
-        height: 630,
+        url: "/Home.png",
+        width: 2834,
+        height: 1632,
         alt: "Ryan Chen Portfolio Preview",
       },
     ],
@@ -52,7 +57,7 @@ export const metadata: Metadata = {
     title: "Ryan Chen | Software Engineer & MSCS Student",
     description:
       "Visit Ryan Chen's portfolio showcasing projects in AI, ML, and full-stack development. Currently pursuing an MSCS at USC.",
-    images: ["https://ryanyychen.github.io/portfolio/Home.png"],
+    images: [{ url: "/Home.png", alt: "Ryan Chen Portfolio Preview" }],
   },
 };
 
