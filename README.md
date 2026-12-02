@@ -8,4 +8,4 @@ Please feel free to contact me for any inquiries or job opportunities at [yuyou.
 
 The site is exported as static files for GitHub Pages at the root of `uuchen.dev`.
 Run `npm run build` to generate the `out` directory. Asset URLs use the domain
-root; the former `NEXT_PUBLIC_BASE_PATH=/portfolio` setting is no longer used.
+root.

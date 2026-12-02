@@ -145,15 +145,6 @@
   }
 }
 
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
 .animated-signature {
   stroke: var(--color-primary);
   stroke-width: 2;
@@ -173,6 +164,114 @@
     fillIn 0.5s ease forwards 2s;
 }
 
-.animate-marquee {
-  animation: marquee 40s linear infinite;
+.skills-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 1.5rem 1rem;
+}
+
+.skills-honeycomb {
+  --skill-size: clamp(86px, 27vw, 112px);
+  display: grid;
+  grid-template-columns: repeat(6, calc(var(--skill-size) / 2));
+  grid-auto-rows: calc(var(--skill-size) * 0.866 + 4px);
+  justify-content: center;
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0 0 calc(var(--skill-size) * 0.3);
+}
+
+.skill-cell {
+  position: relative;
+  grid-column: span 2;
+  justify-self: center;
+  width: calc(var(--skill-size) - 8px);
+  height: calc((var(--skill-size) - 8px) * 1.1547);
+  isolation: isolate;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+
+/* Alternate three-cell and two-cell rows on narrow screens. */
+.skill-cell:nth-child(5n + 4) {
+  grid-column: 2 / span 2;
+}
+
+.skill-cell::before,
+.skill-face {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.skill-cell::before {
+  content: "";
+  background: color-mix(in srgb, var(--color-text) 22%, var(--color-background));
+  transition: background-color 220ms ease;
+}
+
+.skill-face {
+  inset: 1px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-background));
+}
+
+.skill-icon {
+  width: 36%;
+  height: 36%;
+  object-fit: contain;
+}
+
+.skill-name {
+  color: var(--color-text);
+  font-family: var(--font-quicksand);
+  font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.skill-cell:hover,
+.skill-cell:focus-visible {
+  z-index: 1;
+  outline: none;
+  transform: scale(1.16);
+  filter: drop-shadow(0 5px 10px color-mix(in srgb, var(--color-accent) 30%, transparent));
+}
+
+.skill-cell:hover::before,
+.skill-cell:focus-visible::before {
+  background: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .skills-honeycomb {
+    --skill-size: clamp(104px, 14vw, 128px);
+    grid-template-columns: repeat(10, calc(var(--skill-size) / 2));
+  }
+
+  .skill-cell:nth-child(n) {
+    grid-column: span 2;
+  }
+
+  /* Thirteen skills form a centered four / five / four honeycomb. */
+  .skill-cell:nth-child(9n + 1) {
+    grid-column: 2 / span 2;
+  }
+
+  .skill-cell:nth-child(9n + 5) {
+    grid-column: 1 / span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-cell,
+  .skill-cell::before {
+    transition: none;
+  }
 }

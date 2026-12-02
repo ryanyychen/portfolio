@@ -24,60 +24,28 @@ const skills = [
 type Skill = (typeof skills)[number];
 
 const SkillIcon = ({ skill }: { skill: Skill }) => (
-    <div className="inline-block shrink-0 px-4 text-center md:px-10">
-        <Image
-            src={`${prefix}${skill.image}`}
-            alt={skill.name}
-            width={50}
-            height={50}
-            unoptimized
-            className="mx-auto h-[4vh] w-auto"
-        />
-
-        <p className="mt-2 text-sm text-text">{skill.name}</p>
-    </div>
+    <li className="skill-cell" tabIndex={0}>
+        <div className="skill-face">
+            <Image
+                src={`${prefix}${skill.image}`}
+                alt=""
+                width={48}
+                height={48}
+                unoptimized
+                className="skill-icon"
+            />
+            <span className="skill-name">{skill.name}</span>
+        </div>
+    </li>
 );
 
-const SkillRow = ({
-    skills,
-    reverse = false,
-}: {
-    skills: Skill[];
-    reverse?: boolean;
-}) => (
-    <div className="relative h-[8vh] w-full">
-        <div
-            className={`absolute flex w-max whitespace-nowrap animate-marquee ${
-                reverse ? '[animation-direction:reverse]' : ''
-            }`}
-        >
-            {[...skills, ...skills].map((skill, index) => (
-                <SkillIcon
-                    key={`${skill.name}-${index}`}
-                    skill={skill}
-                />
-            ))}
-        </div>
-    </div>
+const Skills: React.FC = () => (
+    <section className="section skills-section" aria-labelledby="skills-title">
+        <h1 id="skills-title" className="section-title">Skills</h1>
+        <ul className="skills-honeycomb" aria-label="Technical skills">
+            {skills.map((skill) => <SkillIcon key={skill.name} skill={skill} />)}
+        </ul>
+    </section>
 );
-
-const Skills: React.FC = () => {
-    const splitIndex = Math.ceil(skills.length / 2);
-    const firstRow = skills.slice(0, splitIndex);
-    const secondRow = skills.slice(splitIndex);
-
-    return (
-        <div className="section flex flex-col items-center">
-            <h1 className="section-title">Skills</h1>
-
-            <div className="w-[80vw] overflow-hidden py-6 md:w-[70vw]">
-                <div className="flex flex-col gap-6">
-                    <SkillRow skills={firstRow} />
-                    <SkillRow skills={secondRow} reverse />
-                </div>
-            </div>
-        </div>
-    );
-};
 
 export default Skills;
