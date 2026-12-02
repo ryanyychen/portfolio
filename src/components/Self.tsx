@@ -31,7 +31,7 @@ const Self: React.FC<SelfProps> = ({ isReady, onResumeClick }) => {
                         transition={{ duration: 1.5, ease: "easeOut" }}
                         className="text-7xl md:text-8xl text-text font-bold font-italianno text-center md:text-start select-none"
                     >
-                        Ryan Chen
+                        Yu You Chen
                     </motion.h1>
                     <motion.p
                         initial={isSmallScreen? { opacity: 0, x: 40 } : { opacity: 0, y: -20 }}

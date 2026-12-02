@@ -14,11 +14,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://uuchen.dev"),
-  title: "Ryan Chen | Software Engineer & MSCS Student at USC",
+  title: "Yu You Chen | Software Engineer & MSCS Student at USC",
   description:
-    "Portfolio of Ryan Chen, a computer science graduate student at USC specializing in AI, machine learning, and full-stack development. Explore my projects, skills, and experience.",
+    "Portfolio of Yu You Chen (Ryan Chen), a USC computer science graduate student specializing in AI, machine learning, and full-stack development. Explore projects and experience.",
   keywords: [
+    "Yu You Chen",
     "Ryan Chen",
+    "UU",
     "Software Engineer",
     "Computer Science Portfolio",
     "USC MSCS",
@@ -36,28 +38,28 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Ryan Chen | Software Engineer & MSCS Student",
+    title: "Yu You Chen | Software Engineer & MSCS Student",
     description:
-      "Explore the portfolio of Ryan Chen: AI/ML enthusiast, full-stack developer, and USC MSCS student. Featuring cutting-edge projects in reinforcement learning, legaltech, and more.",
+      "Explore the portfolio of Yu You Chen (Ryan Chen): AI/ML enthusiast, full-stack developer, and USC MSCS student. Featuring projects in reinforcement learning, legaltech, and more.",
     url: "/",
-    siteName: "Ryan Chen Portfolio",
+    siteName: "Yu You Chen Portfolio",
     locale: "en_US",
     images: [
       {
         url: "/Home.png",
         width: 2834,
         height: 1632,
-        alt: "Ryan Chen Portfolio Preview",
+        alt: "Yu You Chen Portfolio Preview",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ryan Chen | Software Engineer & MSCS Student",
+    title: "Yu You Chen | Software Engineer & MSCS Student",
     description:
-      "Visit Ryan Chen's portfolio showcasing projects in AI, ML, and full-stack development. Currently pursuing an MSCS at USC.",
-    images: [{ url: "/Home.png", alt: "Ryan Chen Portfolio Preview" }],
+      "Visit Yu You Chen's (Ryan Chen) portfolio showcasing projects in AI, ML, and full-stack development. Currently pursuing an MSCS at USC.",
+    images: [{ url: "/Home.png", alt: "Yu You Chen Portfolio Preview" }],
   },
 };
 
@@ -72,6 +74,18 @@ export default function RootLayout({
     
     <html lang="en" data-theme="dark">
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Yu You Chen",
+              alternateName: ["Ryan Chen", "UU"],
+              url: "https://uuchen.dev/",
+            }),
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" />
         <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Italianno&family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />

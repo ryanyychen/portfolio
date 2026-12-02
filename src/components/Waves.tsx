@@ -37,7 +37,7 @@ const Waves: React.FC = () => {
                     />
                 </svg>
                 <footer className={`absolute bottom-0 z-20 w-full text-center py-4 text-white text-sm transition-opacity duration-700 ${showFooter ? "opacity-100" : "opacity-0"}`}>
-                    © {new Date().getFullYear()} Ryan Chen. All rights reserved.
+                    © {new Date().getFullYear()} Yu You Chen. All rights reserved.
                 </footer>
             </div>
         </div>
