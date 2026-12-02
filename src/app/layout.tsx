@@ -72,7 +72,7 @@ export default function RootLayout({
 
   return (
     
-    <html lang="en" data-theme="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -86,16 +86,12 @@ export default function RootLayout({
             }),
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" />
-        <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Italianno&family=Quicksand:wght@300..700&display=swap" rel="stylesheet" />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('theme');document.documentElement.classList.toggle('dark',t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches))}catch(e){document.documentElement.classList.toggle('dark',window.matchMedia('(prefers-color-scheme: dark)').matches)}})()` }} />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased scrollbar-hide`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <div className="h-[100vh] justify-items-center font-[family-name:var(--font-geist-sans)] bg-background scrollbar-hide">
-          {children}
-        </div>
+        {children}
       </body>
     </html>
   );

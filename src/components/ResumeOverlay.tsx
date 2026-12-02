@@ -1,51 +1,27 @@
 'use client';
 
-import React from 'react';
+import { useEffect, useRef } from 'react';
+import { ArrowUpRight, X } from 'lucide-react';
 import { prefix } from '@/app/prefix';
-import { useIsSmallScreen } from '@/app/utils';
 
-interface ResumeOverlayProps {
-    isOpen: boolean;
-    onClose: () => void;
+export default function ResumeOverlay({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (isOpen) dialog?.showModal();
+    else dialog?.close();
+  }, [isOpen]);
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = previous; };
+  }, [isOpen]);
+
+  return (
+    <dialog ref={dialogRef} className="resume-dialog" aria-labelledby="resume-title" onCancel={onClose} onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className="resume-dialog-header"><h2 id="resume-title">Yu You Chen / Resume</h2><button className="icon-button" onClick={onClose} aria-label="Close resume"><X size={22} /></button></div>
+      {isOpen && <><a className="resume-download text-link" href={`${prefix}/YuYouChenResume.pdf`} target="_blank" rel="noopener noreferrer">Open or download PDF <ArrowUpRight size={16} aria-hidden="true" /></a><iframe src={`${prefix}/YuYouChenResume.pdf`} title="Yu You Chen resume" /></>}
+    </dialog>
+  );
 }
-
-const ResumeOverlay: React.FC<ResumeOverlayProps> = ({ isOpen, onClose }) => {
-    const isSmallScreen = useIsSmallScreen();
-    
-    if (!isOpen) return null;
-
-    return (
-        <div className="fixed inset-0 z-50 bg-black/70 flex justify-center items-center" onClick={onClose}>
-            <div className="w-[90vw] md:w-[75vw] h-[90vh] bg-white rounded-2xl shadow-lg overflow-hidden">
-                <button
-                    className="absolute top-2 md:top-4 right-2 md:right-4 homebutton hover:text-white z-60"
-                    onClick={onClose}
-                >
-                Close
-                </button>
-                {isSmallScreen
-                ? (
-                    <div className="flex flex-col items-center justify-center h-full p-4 text-center text-black">
-                        <p className="mb-4 text-2xl font-quicksand">Mobile devices don&apos;t support embedded PDF viewing.</p>
-                        <a
-                            href={`${prefix}/YuYouChenResume.pdf`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline text-accent text-xl font-quicksand"
-                        >
-                            Tap here to view or download the resume
-                        </a>
-                    </div>
-                ) : (
-                    <iframe
-                        src={`${prefix}/YuYouChenResume.pdf`}
-                        className="w-[100%] h-[100%]"
-                        title="Resume"
-                    />
-                )}
-            </div>
-        </div>
-    );
-}
-
-export default ResumeOverlay;

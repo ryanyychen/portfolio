@@ -1,54 +1,101 @@
 'use client';
 
-import React from 'react';
-import Image from 'next/image';
-import { prefix } from '@/app/prefix';
-import { motion } from 'framer-motion';
-import { useIsSmallScreen } from '@/app/utils';
+import { useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, Layers3, BrainCircuit, Code2, ChevronRight, RotateCcw } from 'lucide-react';
+import Signature from './Signature';
 
-interface SelfProps {
-    isReady: boolean;
-    onResumeClick: () => void;
-}
+const interests = [
+  {
+    icon: Layers3, title: 'Infrastructure', number: '01',
+    description: 'Building dependable paths from code to production with GCP, Kubernetes, Terraform, and GitOps.',
+    links: [
+      { label: 'Developer infrastructure at Dematic', href: '#experience-dematic' },
+      { label: 'Explore my infrastructure toolkit', href: '#skills' },
+    ],
+  },
+  {
+    icon: BrainCircuit, title: 'AI & machine learning', number: '02',
+    description: 'Exploring how machines learn, reason, and help people—from autonomous driving to personalized tutoring.',
+    links: [
+      { label: 'RL Autonomous Vehicle', href: '#project-rl-autonomous-vehicle' },
+      { label: 'Personal TA', href: '#project-personal-ta' },
+      { label: 'Wildfire research at FORTIS Lab', href: '#experience-fortis-lab-at-usc' },
+    ],
+  },
+  {
+    icon: Code2, title: 'Full-stack development', number: '03',
+    description: 'Turning ideas into complete applications, connecting thoughtful interfaces with useful tools and dependable backends.',
+    links: [
+      { label: 'HKN Membership Portal', href: '#project-hkn-membership-portal' },
+      { label: 'Leading the IEEE HKN engineering team', href: '#experience-ieee-hkn-honors-society-at-uc-san-diego' },
+    ],
+  },
+];
 
-const Self: React.FC<SelfProps> = ({ isReady, onResumeClick }) => {
-    const isSmallScreen = useIsSmallScreen();
-    return (
-        <div className="justify-items-center w-full lg:w-[80vw] min-h-[90vh]">
-            <div className="flex flex-col md:flex-row h-[70vh] items-center justify-items-center">
-                <Image
-                    src={`${prefix}/profile-image.jpg`}
-                    alt="Profile Photo"
-                    width={500}
-                    height={500}
-                    priority
-                    className="border-secondary border-8 rounded-full max-h-[35vh] md:max-h-[50vw] max-w-[35vh] md:max-w-[50vw] mx-4 my-4 transition-all duration-300 hover:scale-[1.05]"
-                />
-                <div className="flex flex-col items-center md:items-start justify-center w-full pl-2">
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={ isReady ? { opacity: 1, y: 0 } : {} }
-                        transition={{ duration: 1.5, ease: "easeOut" }}
-                        className="text-7xl md:text-8xl text-text font-bold font-italianno text-center md:text-start select-none"
-                    >
-                        Yu You Chen
-                    </motion.h1>
-                    <motion.p
-                        initial={isSmallScreen? { opacity: 0, x: 40 } : { opacity: 0, y: -20 }}
-                        animate={ isReady ? { opacity: 1, x: 0, y: 0 } : {}}
-                        transition={{ duration: 1.5, ease: "easeOut" }}
-                        className="text-lg md:text-xl text-text text-center font-quicksand md:text-start mt-2 md:pr-[10vw] select-none"
-                    >
-                        I&apos;m a computer science graduate student at USC interested in developing cool software. I enjoy tinkering with new technology to create globally relevant solutions.
-                    </motion.p>
-                    <p ></p>
-                    <div className="flex flex-row gap-4 mt-4">
-                        <button onClick={onResumeClick} className="homebutton select-none">Resume</button>
-                    </div>
-                </div>
-            </div>
+export default function Self() {
+  const [signatureVersion, setSignatureVersion] = useState(0);
+  const [openInterest, setOpenInterest] = useState<string | null>(null);
+  return (
+    <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow hero-eyebrow">YU YOU / UU</p>
+        <h1 id="hero-title">Yu You Chen.</h1>
+        <p className="hero-headline">Thoughtful software.<br />Useful ideas.</p>
+        <p className="hero-intro">Software engineer &amp; USC computer science graduate student. Exploring AI, infrastructure, and thoughtful software.</p>
+        <p className="hero-alias">Also known as Ryan Chen.</p>
+        <div className="hero-actions">
+          <a className="button button-lavender" href="#work">Explore my work <ArrowDownRight size={18} aria-hidden="true" /></a>
+          <a className="button button-yellow" href="#contact">Get in touch <ArrowUpRight size={18} aria-hidden="true" /></a>
         </div>
-    )
+      </div>
+      <div className="hero-aside">
+        <span className="code-flourish" aria-hidden="true">{'\\ /'}</span>
+        <div className="interest-window">
+          <div className="window-bar" aria-hidden="true"><i /><i /><i /><span>interests.ts</span></div>
+          {interests.map(({ icon: Icon, title, number, description, links }) => (
+            <div key={number} className="interest-item" data-interest={number}>
+              <button
+                type="button"
+                id={`interest-trigger-${number}`}
+                className="interest-row"
+                aria-expanded={openInterest === number}
+                aria-controls={`interest-panel-${number}`}
+                onClick={() => setOpenInterest(current => current === number ? null : number)}
+              >
+                <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
+                <span><small>{number} /</small> {title}</span><ChevronRight size={16} aria-hidden="true" />
+              </button>
+              <div
+                id={`interest-panel-${number}`}
+                className="interest-panel"
+                role="region"
+                aria-labelledby={`interest-trigger-${number}`}
+                hidden={openInterest !== number}
+              >
+                <p>{description}</p>
+                <ul>{links.map(link => (
+                  <li key={link.href}><a href={link.href} onClick={() => {
+                    const target = document.getElementById(link.href.slice(1));
+                    if (target instanceof HTMLDetailsElement) target.open = true;
+                  }}>{link.label}<ArrowDownRight size={14} aria-hidden="true" /></a></li>
+                ))}</ul>
+              </div>
+            </div>
+          ))}
+          <p className="window-note"><span aria-hidden="true">↳</span> always curious, always building</p>
+        </div>
+        <button
+          type="button"
+          className="hero-signature"
+          onClick={() => setSignatureVersion(version => version + 1)}
+          aria-label="Replay handwritten signature animation"
+          title="Replay signature"
+        >
+          <Signature key={signatureVersion} />
+          <RotateCcw className="signature-replay" size={13} aria-hidden="true" />
+        </button>
+      </div>
+      <div className="hero-shapes" aria-hidden="true"><i /><i /><i /></div>
+    </section>
+  );
 }
-
-export default Self;

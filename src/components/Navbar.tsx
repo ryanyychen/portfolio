@@ -1,22 +1,20 @@
-'use client';
+import { ArrowUpRight } from 'lucide-react';
+import ThemeSwitcher from './ThemeSwitcher';
 
-import React from "react";
-import ThemeSwitcher from "./ThemeSwitcher";
-
-interface NavbarProps {
-    onResumeClick: () => void;
+export default function Navbar({ onResumeClick }: { onResumeClick: () => void }) {
+  return (
+    <header id="top" className="site-header">
+      <a href="#top" className="wordmark" aria-label="Yu You Chen home">yu you.<span>uuchen.dev</span></a>
+      <nav className="main-nav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </nav>
+      <div className="header-actions">
+        <ThemeSwitcher />
+        <button className="resume-button" onClick={onResumeClick}>Resume <ArrowUpRight size={15} aria-hidden="true" /></button>
+      </div>
+    </header>
+  );
 }
-
-const Navbar: React.FC<NavbarProps> = ({ onResumeClick }) => {
-    return (
-        <nav className="flex items-center justify-between px-8 py-2 bg-background text-secondary h-[10vh] w-full">
-            <p className="text-3xl font-bold font-audiowide justify-start">Yu You Chen</p>
-            <ThemeSwitcher />
-            <ul className="flex gap-6 list-none m-0 p-0">
-                <button onClick={onResumeClick} className="homebutton">Resume</button>
-            </ul>
-        </nav>
-    )
-};
-
-export default Navbar;

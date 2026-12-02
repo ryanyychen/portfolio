@@ -40,11 +40,15 @@ const SkillIcon = ({ skill }: { skill: Skill }) => (
 );
 
 const Skills: React.FC = () => (
-    <section className="section skills-section" aria-labelledby="skills-title">
-        <h1 id="skills-title" className="section-title">Skills</h1>
+    <section id="skills" className="section-block skills-section" aria-labelledby="skills-title">
+        <p className="eyebrow">03 / TOOLKIT</p>
+        <h2 id="skills-title" className="section-title">Tools I build with.</h2>
+        <div className="toolkit-layout">
+        <p className="toolkit-intro">From infrastructure<br />to interfaces.<span>A few things in my toolbox.</span></p>
         <ul className="skills-honeycomb" aria-label="Technical skills">
             {skills.map((skill) => <SkillIcon key={skill.name} skill={skill} />)}
         </ul>
+        </div>
     </section>
 );
 

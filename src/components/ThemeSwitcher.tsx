@@ -1,70 +1,42 @@
-"use client";
+'use client';
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Sun, Moon, Monitor } from "lucide-react";
+import { useState, useEffect } from 'react';
+import { Sun, Moon, Monitor } from 'lucide-react';
 
 const modes = [
-  { key: "light", label: "Light", icon: <Sun className="w-4 h-4" /> },
-  { key: "system", label: "System", icon: <Monitor className="w-4 h-4" /> },
-  { key: "dark", label: "Dark", icon: <Moon className="w-4 h-4" /> },
+  { key: 'light', label: 'Light', icon: Sun },
+  { key: 'system', label: 'System', icon: Monitor },
+  { key: 'dark', label: 'Dark', icon: Moon },
 ];
 
-const ThemeSwitcher: React.FC = () => {
-  const [selected, setSelected] = useState("system");
+export default function ThemeSwitcher() {
+  const [selected, setSelected] = useState('system');
 
   useEffect(() => {
-    const stored = localStorage.getItem("theme");
-    if (stored && modes.some((mode) => mode.key === stored)) {
-      setSelected(stored);
-    }
+    try {
+      const stored = localStorage.getItem('theme');
+      if (stored && modes.some(mode => mode.key === stored)) setSelected(stored);
+    } catch { /* System mode also works when storage is unavailable. */ }
   }, []);
 
   useEffect(() => {
-    const element = document.getElementById("page");
-    if (!element) return;
-
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const applyTheme = () => {
-      element.classList.toggle(
-        "dark",
-        selected === "dark" || (selected === "system" && mediaQuery.matches),
-      );
-    };
-
-    applyTheme();
-    if (selected === "system") {
-      mediaQuery.addEventListener("change", applyTheme);
-      return () => mediaQuery.removeEventListener("change", applyTheme);
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const apply = () => document.documentElement.classList.toggle('dark', selected === 'dark' || (selected === 'system' && media.matches));
+    apply();
+    if (selected === 'system') {
+      media.addEventListener('change', apply);
+      return () => media.removeEventListener('change', apply);
     }
   }, [selected]);
 
-  const handleSelect = (key: string) => {
-    setSelected(key);
-    localStorage.setItem("theme", key);
-  };
-
   return (
-    <div className="relative flex w-fit rounded-2xl bg-muted p-1 shadow-inner">
-      {modes.map((mode) => (
-        <button
-          key={mode.key}
-          onClick={() => handleSelect(mode.key)}
-          className="relative z-10 flex items-center gap-1 px-3 py-2 text-sm font-medium transition-colors"
-        >
-          {mode.icon}
-          <span className="hidden md:inline">{mode.label}</span>
-          {selected === mode.key && (
-            <motion.div
-              layoutId="highlight"
-              className="absolute inset-0 z-[-1] rounded-xl bg-accent/40 backdrop-blur-md shadow"
-              transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            />
-          )}
-        </button>
+    <div className="theme-switcher" role="group" aria-label="Color theme">
+      {modes.map(({ key, label, icon: Icon }) => (
+        <button key={key} title={`${label} theme`} aria-label={`${label} theme`} aria-pressed={selected === key} onClick={() => {
+          setSelected(key);
+          try { localStorage.setItem('theme', key); } catch { /* Keep the choice for this visit. */ }
+        }}><Icon size={16} strokeWidth={1.7} aria-hidden="true" /></button>
       ))}
     </div>
   );
 }
-
-export default ThemeSwitcher;
