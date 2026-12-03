@@ -1,6 +1,6 @@
 https://uuchen.dev/
 
-![Website Homepage](./public/Home.png)
+![Yu You Chen portfolio homepage](./docs/site-screenshot.png)
 
 Welcome to my portfolio site! Here I showcase the various projects that I have worked on and the skills that I have developed during my times as a B.S. Math-CS at UC San Diego and M.S. CS at USC.
 
