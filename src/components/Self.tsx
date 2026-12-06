@@ -92,7 +92,7 @@ export default function Self() {
           title="Replay signature"
         >
           <Signature key={signatureVersion} />
-          <RotateCcw className="signature-replay" size={13} aria-hidden="true" />
+          <RotateCcw className="signature-replay" size={16} aria-hidden="true" />
         </button>
       </div>
       <div className="hero-shapes" aria-hidden="true"><i /><i /><i /></div>
