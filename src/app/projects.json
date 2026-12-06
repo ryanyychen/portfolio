@@ -1,5 +1,15 @@
 [
     {
+        "image": "/projects/K3s-Homelab.jpg",
+        "imageFit": "contain",
+        "title": "K3s Homelab",
+        "date": "Ongoing",
+        "description": "Built a single-node K3s homelab in an Ubuntu Server virtual machine on Windows Hyper-V to host personal applications. Used Terraform to bootstrap Argo CD, with separate GitOps roots for platform components and application workloads. Configured Traefik ingress and Cloudflare Tunnel to route public subdomains to services without opening inbound router ports.",
+        "link": "https://github.com/ryanyychen-home/k3s-server",
+        "siteLink": "https://landing.uuchen.dev",
+        "tags": ["K3s", "Terraform", "Argo CD", "Traefik", "Cloudflare Tunnel"]
+    },
+    {
         "image": "/projects/RL-Autonomous-Vehicle.gif",
         "title": "RL Autonomous Vehicle",
         "date": "June 2025",

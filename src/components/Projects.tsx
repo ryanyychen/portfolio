@@ -3,24 +3,32 @@ import { ArrowUpRight, ChevronDown, Github } from 'lucide-react';
 import { prefix } from '@/app/prefix';
 import { contentId } from '@/app/content-id';
 
-type Project = { image: string; title: string; date: string; description: string; link: string; tags: string[] };
+type Project = { image: string; imageFit?: string; title: string; date: string; description: string; link: string; siteLink?: string; tags: string[] };
 const summaries: Record<string, string> = {
+  'K3s Homelab': 'A home for personal apps, with Terraform bootstrap, Argo CD deployments, and Cloudflare Tunnel routing.',
   'RL Autonomous Vehicle': 'A reinforcement-learning-based autonomous driving system in a custom intersection simulator.',
   'Personal TA': 'A personalized tutoring assistant with retrieval-augmented generation and Gemini.',
   'HKN Membership Portal': 'A membership platform for IEEE HKN with member management, events, and internal tools.',
 };
 
 function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+  const previewLink = project.siteLink || project.link;
+  const previewLabel = project.siteLink ? 'Open live site' : 'View on GitHub';
+
   return (
     <article id={contentId('project', project.title)} className={`project-card${featured ? ' project-featured' : ''}`}>
-      <a className="project-image-link" href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} repository`}>
+      <a className={`project-image-link${project.imageFit === 'contain' ? ' project-image-contain' : ''}`} href={previewLink} target="_blank" rel="noopener noreferrer" aria-label={`${previewLabel}: ${project.title} (opens in a new tab)`}>
         <Image src={`${prefix}${project.image}`} alt={`${project.title} preview`} width={900} height={600} className="project-image" unoptimized />
-        <span className="project-image-arrow" aria-hidden="true"><ArrowUpRight size={20} /></span>
+        <span className="project-image-destination" aria-hidden="true">{previewLabel}<ArrowUpRight size={14} /></span>
       </a>
       <div className="project-copy">
-        <h3><a href={project.link} target="_blank" rel="noopener noreferrer">{project.title}<ArrowUpRight size={20} aria-hidden="true" /></a></h3>
+        <h3>{project.title}</h3>
         <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         <p>{summaries[project.title] || project.description}</p>
+        <div className="project-actions">
+          {project.siteLink && <a className="project-action project-action-primary" href={project.siteLink} target="_blank" rel="noopener noreferrer" aria-label={`View live site: ${project.title} (opens in a new tab)`}>View live site <ArrowUpRight size={14} aria-hidden="true" /></a>}
+          <a className={`project-action${project.siteLink ? '' : ' project-action-primary'}`} href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View code on GitHub: ${project.title} (opens in a new tab)`}><Github size={14} aria-hidden="true" />View code on GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+        </div>
         <details className="project-details"><summary>Project notes <span aria-hidden="true">+</span></summary><p>{project.description}</p><small>{project.date}</small></details>
       </div>
     </article>
