@@ -90,11 +90,10 @@ button svg, a svg { flex-shrink: 0; }
 .button-lavender { background: var(--lavender); }
 .button-yellow { background: var(--butter); }
 .hero-aside { position: relative; z-index: 1; padding-top: 1rem; }
-.hero-signature { position: relative; display: block; width: min(20rem, 100%); margin: 1rem 0.625rem -1.5rem auto; padding: 0; border: 0; border-radius: 0.5rem; background: transparent; color: #57427f; transform: rotate(-5deg); }
+.hero-signature { position: relative; display: flex; align-items: center; gap: 0.75rem; width: min(20rem, 100%); margin: 1rem 0.625rem -1.5rem auto; padding: 0; border: 0; border-radius: 0.5rem; background: transparent; color: #57427f; transform: rotate(-5deg); }
 .dark .hero-signature { color: #e6d1ff; }
-.hero-signature svg:first-child { display: block; width: 100%; height: auto; }
-.signature-replay { position: absolute; bottom: 0.875rem; right: -0.875rem; opacity: .65; transition: opacity .2s; }
-.hero-signature:hover .signature-replay, .hero-signature:focus-visible .signature-replay { opacity: 1; }
+.hero-signature > svg:first-child { display: block; flex: 1; min-width: 0; width: calc(100% - 1.75rem); height: auto; }
+.signature-replay { position: static; flex: 0 0 1rem; width: 1rem; height: 1rem; opacity: 1; }
 .animated-signature { stroke: currentColor; stroke-width: 2; fill: currentColor; fill-opacity: 0; stroke-dasharray: 4000; stroke-dashoffset: 4000; }
 .animated-signature.animate { animation: drawOutline 2s ease forwards .2s, fillIn .5s ease forwards 2s; }
 @keyframes drawOutline { to { stroke-dashoffset: 0; } }
