@@ -1,5 +1,16 @@
 [
     {
+        "image": "/projects/K3s-App-Platform.png",
+        "imageFit": "contain",
+        "title": "K3s App Platform",
+        "date": "Ongoing",
+        "description": "Built a single-node K3s application platform on an Ubuntu VPS hosted by OVH Cloud, evolving from an earlier Windows Hyper-V homelab. Used Terraform to bootstrap Argo CD, with separate GitOps roots for platform components and application workloads. Runs Card Wallet, Mahjong Tracker, and RangeLab, with Traefik ingress and Cloudflare Tunnel routing public subdomains to services.",
+        "link": "https://github.com/ryanyychen-home/k3s-server",
+        "siteLink": "https://landing.uuchen.dev",
+        "tags": ["K3s", "Terraform", "Argo CD", "Traefik", "Cloudflare Tunnel"],
+        "pinned": true
+    },
+    {
         "image": "/projects/Card-Wallet.png",
         "imageFit": "contain",
         "title": "Card Wallet",
@@ -7,17 +18,8 @@
         "description": "Built a private, multi-user credit card tracker with Django, Python, and SQLite. Imports PDF statements from Bank of America, Chase, and Capital One into editable transaction previews, with card-identity warnings and duplicate-import protection. Tracks spending, credit limits, annual fees, and card benefits. Scopes financial records to each authenticated user and deletes original PDFs after confirmation or cancellation. Deployed on K3s with GitHub Actions and Argo CD; includes a public demo using fictional data.",
         "link": "https://github.com/ryanyychen-home/card-wallet",
         "siteLink": "https://cards.uuchen.dev/preview/",
-        "tags": ["Python", "Django", "SQLite", "PDF Parsing", "K3s"]
-    },
-    {
-        "image": "/projects/K3s-Homelab.jpg",
-        "imageFit": "contain",
-        "title": "K3s Homelab",
-        "date": "Ongoing",
-        "description": "Built a single-node K3s homelab in an Ubuntu Server virtual machine on Windows Hyper-V to host personal applications. Used Terraform to bootstrap Argo CD, with separate GitOps roots for platform components and application workloads. Configured Traefik ingress and Cloudflare Tunnel to route public subdomains to services without opening inbound router ports.",
-        "link": "https://github.com/ryanyychen-home/k3s-server",
-        "siteLink": "https://landing.uuchen.dev",
-        "tags": ["K3s", "Terraform", "Argo CD", "Traefik", "Cloudflare Tunnel"]
+        "tags": ["Python", "Django", "SQLite", "PDF Parsing", "K3s"],
+        "deployedOnServer": true
     },
     {
         "image": "/projects/Mahjong-Tracker.png",
@@ -26,7 +28,8 @@
         "description": "Built a mobile-friendly mahjong companion in Traditional Chinese with Node.js, SQLite, and Tailwind CSS. Tracks session results, player rankings, performance trends, and USD balances, with a settlement plan that minimizes transfers. Added admin controls, player profiles, and daily database backups. Deployed on K3s through GitHub Actions and Argo CD.",
         "link": "https://github.com/ryanyychen-home/mahjong-tracker",
         "siteLink": "https://mahjong.uuchen.dev",
-        "tags": ["Node.js", "SQLite", "Tailwind CSS", "K3s"]
+        "tags": ["Node.js", "SQLite", "Tailwind CSS", "K3s"],
+        "deployedOnServer": true
     },
     {
         "image": "/projects/RangeLab.png",
@@ -35,7 +38,8 @@
         "description": "Built a browser-based Hold’em practice app with React, TypeScript, and Vite. Supports six-handed simulated play through showdown, preflop chart drills, and precomputed heads-up postflop studies with action frequencies and expected-value feedback. Built an offline DCFR solver pipeline with convergence checks and content-hashed solution batches loaded on demand. Deployed as a static site on K3s.",
         "link": "https://github.com/ryanyychen-home/poker-gto-trainer",
         "siteLink": "https://poker.uuchen.dev",
-        "tags": ["React", "TypeScript", "Vite", "DCFR", "K3s"]
+        "tags": ["React", "TypeScript", "Vite", "DCFR", "K3s"],
+        "deployedOnServer": true
     },
     {
         "image": "/projects/RL-Autonomous-Vehicle.gif",
