@@ -10,7 +10,7 @@ const interests = [
     description: 'Building dependable paths from code to production with GCP, Kubernetes, Terraform, and GitOps.',
     links: [
       { label: 'Developer infrastructure at Dematic', href: '#experience-dematic' },
-      { label: 'Explore my infrastructure toolkit', href: '#skills' },
+      { label: 'Explore my K3s App Platform', href: '#project-k3s-app-platform' },
     ],
   },
   {
