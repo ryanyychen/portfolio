@@ -5,6 +5,8 @@ import { contentId } from '@/app/content-id';
 
 type Project = { image: string; imageFit?: string; title: string; date: string; description: string; link: string; siteLink?: string; tags: string[] };
 const summaries: Record<string, string> = {
+  'Mahjong Tracker': 'A game-night companion for tracking mahjong results, rankings, trends, and settlements with friends.',
+  'RangeLab — Poker GTO Trainer': 'A poker practice app with six-handed simulated play, preflop chart drills, and solved heads-up studies with decision feedback.',
   'K3s Homelab': 'A home for personal apps, with Terraform bootstrap, Argo CD deployments, and Cloudflare Tunnel routing.',
   'RL Autonomous Vehicle': 'A reinforcement-learning-based autonomous driving system in a custom intersection simulator.',
   'Personal TA': 'A personalized tutoring assistant with retrieval-augmented generation and Gemini.',

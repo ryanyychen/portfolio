@@ -10,6 +10,24 @@
         "tags": ["K3s", "Terraform", "Argo CD", "Traefik", "Cloudflare Tunnel"]
     },
     {
+        "image": "/projects/Mahjong-Tracker.png",
+        "title": "Mahjong Tracker",
+        "date": "Ongoing",
+        "description": "Built a mobile-friendly mahjong companion in Traditional Chinese with Node.js, SQLite, and Tailwind CSS. Tracks session results, player rankings, performance trends, and USD balances, with a settlement plan that minimizes transfers. Added admin controls, player profiles, and daily database backups. Deployed on K3s through GitHub Actions and Argo CD.",
+        "link": "https://github.com/ryanyychen-home/mahjong-tracker",
+        "siteLink": "https://mahjong.uuchen.dev",
+        "tags": ["Node.js", "SQLite", "Tailwind CSS", "K3s"]
+    },
+    {
+        "image": "/projects/RangeLab.png",
+        "title": "RangeLab — Poker GTO Trainer",
+        "date": "Ongoing",
+        "description": "Built a browser-based Hold’em practice app with React, TypeScript, and Vite. Supports six-handed simulated play through showdown, preflop chart drills, and precomputed heads-up postflop studies with action frequencies and expected-value feedback. Built an offline DCFR solver pipeline with convergence checks and content-hashed solution batches loaded on demand. Deployed as a static site on K3s.",
+        "link": "https://github.com/ryanyychen-home/poker-gto-trainer",
+        "siteLink": "https://poker.uuchen.dev",
+        "tags": ["React", "TypeScript", "Vite", "DCFR", "K3s"]
+    },
+    {
         "image": "/projects/RL-Autonomous-Vehicle.gif",
         "title": "RL Autonomous Vehicle",
         "date": "June 2025",
