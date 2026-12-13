@@ -1,5 +1,15 @@
 [
     {
+        "image": "/projects/Card-Wallet.png",
+        "imageFit": "contain",
+        "title": "Card Wallet",
+        "date": "Ongoing",
+        "description": "Built a private, multi-user credit card tracker with Django, Python, and SQLite. Imports PDF statements from Bank of America, Chase, and Capital One into editable transaction previews, with card-identity warnings and duplicate-import protection. Tracks spending, credit limits, annual fees, and card benefits. Scopes financial records to each authenticated user and deletes original PDFs after confirmation or cancellation. Deployed on K3s with GitHub Actions and Argo CD; includes a public demo using fictional data.",
+        "link": "https://github.com/ryanyychen-home/card-wallet",
+        "siteLink": "https://cards.uuchen.dev/preview/",
+        "tags": ["Python", "Django", "SQLite", "PDF Parsing", "K3s"]
+    },
+    {
         "image": "/projects/K3s-Homelab.jpg",
         "imageFit": "contain",
         "title": "K3s Homelab",

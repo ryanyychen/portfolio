@@ -5,6 +5,7 @@ import { contentId } from '@/app/content-id';
 
 type Project = { image: string; imageFit?: string; title: string; date: string; description: string; link: string; siteLink?: string; tags: string[] };
 const summaries: Record<string, string> = {
+  'Card Wallet': 'A private credit card tracker with PDF statement imports, spending summaries, and benefits tracking. Explore the public demo with sample data.',
   'Mahjong Tracker': 'A game-night companion for tracking mahjong results, rankings, trends, and settlements with friends.',
   'RangeLab — Poker GTO Trainer': 'A poker practice app with six-handed simulated play, preflop chart drills, and solved heads-up studies with decision feedback.',
   'K3s Homelab': 'A home for personal apps, with Terraform bootstrap, Argo CD deployments, and Cloudflare Tunnel routing.',
