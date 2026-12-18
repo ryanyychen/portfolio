@@ -17,22 +17,6 @@ export const metadata: Metadata = {
   title: "Yu You Chen | Software Engineer & MSCS Student at USC",
   description:
     "Portfolio of Yu You Chen (Ryan Chen), a USC computer science graduate student specializing in AI, machine learning, and full-stack development. Explore projects and experience.",
-  keywords: [
-    "Yu You Chen",
-    "Ryan Chen",
-    "UU",
-    "Software Engineer",
-    "Computer Science Portfolio",
-    "USC MSCS",
-    "AI Projects",
-    "Machine Learning",
-    "Full Stack Developer",
-    "Next.js Developer",
-    "React Developer",
-    "Langchain",
-    "OpenAI",
-    "Reinforcement Learning",
-  ],
   authors: [{ name: "Yu You Chen", url: "https://uuchen.dev/" }],
   alternates: {
     canonical: "/",
@@ -81,7 +65,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Yu You Chen",
-              alternateName: ["Ryan Chen", "UU"],
+              alternateName: ["Ryan Chen"],
               url: "https://uuchen.dev/",
             }),
           }}
