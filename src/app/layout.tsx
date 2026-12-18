@@ -63,10 +63,26 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Yu You Chen",
-              alternateName: ["Ryan Chen"],
-              url: "https://uuchen.dev/",
+              "@graph": [
+                {
+                  "@type": "ProfilePage",
+                  "@id": "https://uuchen.dev/#profile",
+                  url: "https://uuchen.dev/",
+                  name: "Yu You Chen | Software Engineer & MSCS Student at USC",
+                  mainEntity: { "@id": "https://uuchen.dev/#person" },
+                },
+                {
+                  "@type": "Person",
+                  "@id": "https://uuchen.dev/#person",
+                  name: "Yu You Chen",
+                  alternateName: ["Ryan Chen"],
+                  url: "https://uuchen.dev/",
+                  sameAs: [
+                    "https://www.linkedin.com/in/yuyouchen",
+                    "https://github.com/ryanyychen",
+                  ],
+                },
+              ],
             }),
           }}
         />
