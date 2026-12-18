@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronDown, Github } from 'lucide-react';
 import { prefix } from '@/app/prefix';
 import { contentId } from '@/app/content-id';
 
-type Project = { pinned?: boolean; deployedOnServer?: boolean; image: string; imageFit?: string; title: string; date: string; description: string; link: string; siteLink?: string; tags: string[] };
+type Project = { pinned?: boolean; deployedOnServer?: boolean; image: string; imageFit?: string; title: string; date: string; description: string; link: string; siteLink?: string; siteLabel?: string; tags: string[] };
 const summaries: Record<string, string> = {
   'Card Wallet': 'A private credit card tracker with PDF statement imports, spending summaries, and benefits tracking. Explore the public demo with sample data.',
   'Mahjong Tracker': 'A game-night companion for tracking mahjong results, rankings, trends, and settlements with friends.',
@@ -16,7 +16,8 @@ const summaries: Record<string, string> = {
 
 function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
   const previewLink = project.siteLink || project.link;
-  const previewLabel = project.siteLink ? 'Open live site' : 'View on GitHub';
+  const siteLabel = project.siteLabel || 'View live site';
+  const previewLabel = project.siteLink ? (project.siteLabel || 'Open live site') : 'View on GitHub';
 
   return (
     <article id={contentId('project', project.title)} className={`project-card${featured ? ' project-featured' : ''}`}>
@@ -29,7 +30,7 @@ function ProjectCard({ project, featured = false }: { project: Project; featured
         <div className="project-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
         <p>{summaries[project.title] || project.description}</p>
         <div className="project-actions">
-          {project.siteLink && <a className="project-action project-action-primary" href={project.siteLink} target="_blank" rel="noopener noreferrer" aria-label={`View live site: ${project.title} (opens in a new tab)`}>View live site <ArrowUpRight size={14} aria-hidden="true" /></a>}
+          {project.siteLink && <a className="project-action project-action-primary" href={project.siteLink} target="_blank" rel="noopener noreferrer" aria-label={`${siteLabel}: ${project.title} (opens in a new tab)`}>{siteLabel} <ArrowUpRight size={14} aria-hidden="true" /></a>}
           <a className={`project-action${project.siteLink ? '' : ' project-action-primary'}`} href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`View code on GitHub: ${project.title} (opens in a new tab)`}><Github size={14} aria-hidden="true" />View code on GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
         </div>
         <details className="project-details"><summary>Project notes <span aria-hidden="true">+</span></summary><p>{project.description}</p><small>{project.date}</small></details>

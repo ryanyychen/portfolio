@@ -7,6 +7,7 @@
         "description": "Built a single-node K3s application platform on an Ubuntu VPS hosted by OVH Cloud, evolving from an earlier Windows Hyper-V homelab. Used Terraform to bootstrap Argo CD, with separate GitOps roots for platform components and application workloads. Runs Card Wallet, Mahjong Tracker, and RangeLab, with Traefik ingress and Cloudflare Tunnel routing public subdomains to services.",
         "link": "https://github.com/ryanyychen-home/k3s-server",
         "siteLink": "https://landing.uuchen.dev",
+        "siteLabel": "Explore project",
         "tags": ["K3s", "Terraform", "Argo CD", "Traefik", "Cloudflare Tunnel"],
         "pinned": true
     },
