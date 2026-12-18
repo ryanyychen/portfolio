@@ -14,17 +14,17 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://uuchen.dev"),
-  title: "Yu You Chen | Software Engineer & MSCS Student at USC",
+  title: "Yu You Chen (Ryan Chen) | Software Engineer & USC MSCS",
   description:
-    "Portfolio of Yu You Chen (Ryan Chen), a USC computer science graduate student specializing in AI, machine learning, and full-stack development. Explore projects and experience.",
+    "Yu You Chen (Ryan Chen), USC MSCS student and software engineer building AI, full-stack applications, and Kubernetes infrastructure. Explore projects and experience.",
   authors: [{ name: "Yu You Chen", url: "https://uuchen.dev/" }],
   alternates: {
     canonical: "/",
   },
   openGraph: {
-    title: "Yu You Chen | Software Engineer & MSCS Student",
+    title: "Yu You Chen (Ryan Chen) | Software Engineer & USC MSCS",
     description:
-      "Explore the portfolio of Yu You Chen (Ryan Chen): AI/ML enthusiast, full-stack developer, and USC MSCS student. Featuring projects in reinforcement learning, legaltech, and more.",
+      "Yu You Chen (Ryan Chen), USC MSCS student and software engineer building AI, full-stack applications, and Kubernetes infrastructure. Explore projects and experience.",
     url: "/",
     siteName: "Yu You Chen Portfolio",
     locale: "en_US",
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Yu You Chen | Software Engineer & MSCS Student",
+    title: "Yu You Chen (Ryan Chen) | Software Engineer & USC MSCS",
     description:
-      "Visit Yu You Chen's (Ryan Chen) portfolio showcasing projects in AI, ML, and full-stack development. Currently pursuing an MSCS at USC.",
+      "Yu You Chen (Ryan Chen), USC MSCS student and software engineer building AI, full-stack applications, and Kubernetes infrastructure. Explore projects and experience.",
     images: [{ url: "/Home.png", alt: "Yu You Chen Portfolio Preview" }],
   },
 };
@@ -68,7 +68,7 @@ export default function RootLayout({
                   "@type": "ProfilePage",
                   "@id": "https://uuchen.dev/#profile",
                   url: "https://uuchen.dev/",
-                  name: "Yu You Chen | Software Engineer & MSCS Student at USC",
+                  name: "Yu You Chen (Ryan Chen) | Software Engineer & USC MSCS",
                   mainEntity: { "@id": "https://uuchen.dev/#person" },
                 },
                 {

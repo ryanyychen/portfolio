@@ -11,7 +11,7 @@ export default function Education() {
           <span className="location"><MapPin size={16} aria-hidden="true" /> Los Angeles, CA</span>
         </div>
         <div className="education-list">
-          <div className="education-card"><GraduationCap size={26} strokeWidth={1.5} aria-hidden="true" /><div><h3>University of Southern California</h3><p>M.S. Computer Science</p></div></div>
+          <div className="education-card"><GraduationCap size={26} strokeWidth={1.5} aria-hidden="true" /><div><h3>University of Southern California</h3><p>M.S. Computer Science</p><p>Expected May 2027</p></div></div>
           <div className="education-card"><GraduationCap size={26} strokeWidth={1.5} aria-hidden="true" /><div><h3>UC San Diego</h3><p>B.S. Mathematics–Computer Science</p></div></div>
         </div>
       </div>
