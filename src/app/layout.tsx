@@ -30,10 +30,10 @@ export const metadata: Metadata = {
     locale: "en_US",
     images: [
       {
-        url: "/Home.png",
-        width: 2834,
-        height: 1632,
-        alt: "Yu You Chen Portfolio Preview",
+        url: "/social-card.png",
+        width: 1200,
+        height: 630,
+        alt: "Yu You Chen (Ryan Chen) — Software Engineer and USC MSCS student. AI, full-stack development, and infrastructure. uuchen.dev.",
       },
     ],
     type: "website",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Yu You Chen (Ryan Chen) | Software Engineer & USC MSCS",
     description:
       "Yu You Chen (Ryan Chen), USC MSCS student and software engineer building AI, full-stack applications, and Kubernetes infrastructure. Explore projects and experience.",
-    images: [{ url: "/Home.png", alt: "Yu You Chen Portfolio Preview" }],
+    images: [{ url: "/social-card.png", alt: "Yu You Chen (Ryan Chen) — Software Engineer and USC MSCS student. AI, full-stack development, and infrastructure. uuchen.dev." }],
   },
 };
 

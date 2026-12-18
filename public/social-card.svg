@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f9f8fd"/><g font-family="Arial, Helvetica, sans-serif" fill="#242a43">
+<rect x="40" y="40" width="1120" height="550" rx="28" fill="#c9e1fa"/>
+<circle cx="1090" cy="110" r="150" fill="#e0cef8"/><circle cx="1120" cy="560" r="150" fill="#d8efdf"/>
+<text x="88" y="112" font-size="22" font-weight="700" letter-spacing="3" fill="#57427f">PORTFOLIO</text>
+<text x="84" y="238" font-size="82" font-weight="800" letter-spacing="-4">Yu You Chen.</text>
+<text x="88" y="295" font-size="34" fill="#515975">Ryan Chen</text>
+<text x="88" y="383" font-size="32" font-weight="700">Software Engineer · USC MSCS</text>
+<text x="88" y="431" font-size="25" fill="#515975">AI · Full-stack development · Infrastructure</text>
+<path d="M88 488H1035" stroke="#9eb9d7" stroke-width="2"/>
+<text x="88" y="543" font-size="28" font-weight="700">uuchen.dev</text>
+<path d="M1012 538l24-24m-24 0h24v24" fill="none" stroke="#242a43" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
